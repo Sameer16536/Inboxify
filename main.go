@@ -1,6 +1,9 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"time"
+)
 
 type Recipient struct {
 	Name  string
@@ -18,5 +21,9 @@ func main() {
 		loadRecipients("./emails.csv", recipientChannel)
 	}()
 
-	go emailWorker(1, recipientChannel)
+	workerCount := 5
+	for i := 1; i <= workerCount; i++ {
+		go emailWorker(i, recipientChannel)
+	}
+	time.Sleep(3 * time.Second)
 }

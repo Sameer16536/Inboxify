@@ -2,7 +2,6 @@ package main
 
 import (
 	"encoding/csv"
-	"fmt"
 	"os"
 )
 
@@ -25,7 +24,6 @@ func loadRecipients(filepath string, ch chan Recipient) error {
 
 	//Skipping header
 	for _, record := range records[1:] {
-		fmt.Println(record)
 		//Sending data over channel
 		ch <- Recipient{
 			Name:  record[0],
