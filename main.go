@@ -9,5 +9,14 @@ type Recipient struct {
 
 func main() {
 	fmt.Println("Welcome to Inboxify")
-	loadRecipients("./emails.csv")
+
+	// Unbuffered channel for recipients
+	recipientChannel := make(chan Recipient)
+
+	//goroutine
+	go func() {
+		loadRecipients("./emails.csv", recipientChannel)
+	}()
+
+	go emailWorker(1, recipientChannel)
 }
