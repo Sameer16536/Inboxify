@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"time"
+	"sync"
 )
 
 type Recipient struct {
@@ -21,9 +21,15 @@ func main() {
 		loadRecipients("./emails.csv", recipientChannel)
 	}()
 
+	//weightgroup to wait for all workers to finish
+	var wg sync.WaitGroup
+
 	workerCount := 5
 	for i := 1; i <= workerCount; i++ {
-		go emailWorker(i, recipientChannel)
+		wg.Add(1)
+		go emailWorker(i, recipientChannel, &wg)
 	}
-	time.Sleep(3 * time.Second)
+
+	wg.Wait()
+
 }
